@@ -63,7 +63,7 @@ class Kakashiai_Admin {
 	public static function handle_disconnect() {
 		self::guard( 'disconnect', 'manage_options' );
 		Kakashiai_API::disconnect();
-		self::back( 'kakashiai-settings', 'success', '接続を解除しました。' );
+		self::back( 'kakashiai-settings', 'success', '接続を解除しました。接続キーは有効なまま残っています。もう使わない場合は、かかしAIのサイト詳細ページの「WordPress と連携」で「無効にする」を押してください。' );
 	}
 
 	public static function handle_verify() {
@@ -201,6 +201,7 @@ class Kakashiai_Admin {
 			echo '<p class="description">接続キーは wp-config.php で設定されています。</p>';
 		} else {
 			self::button( 'disconnect', '接続を解除する' );
+			echo '<p class="description">解除しても、接続キーは有効なまま残ります。もう使わないキーは、かかしAIのサイト詳細ページで無効にしてください。</p>';
 		}
 		echo '</div>';
 	}

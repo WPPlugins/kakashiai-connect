@@ -25,7 +25,8 @@ class Kakashiai_Editor {
 	}
 
 	public static function render( $post ) {
-		wp_enqueue_script( 'kakashiai-editor', plugins_url( 'assets/editor.js', KAKASHIAI_FILE ), array( 'wp-api-fetch' ), KAKASHIAI_VERSION, true );
+		wp_enqueue_script( 'kakashiai-highlight', plugins_url( 'assets/highlight.js', KAKASHIAI_FILE ), array( 'wp-data' ), KAKASHIAI_VERSION, true );
+		wp_enqueue_script( 'kakashiai-editor', plugins_url( 'assets/editor.js', KAKASHIAI_FILE ), array( 'wp-api-fetch', 'kakashiai-highlight' ), KAKASHIAI_VERSION, true );
 		$status = Kakashiai_API::status();
 		$left   = is_wp_error( $status ) ? null : (int) $status['draft_checks_left'];
 
@@ -33,7 +34,7 @@ class Kakashiai_Editor {
 		echo '<p><button type="button" class="button" id="kakashiai-check"' . disabled( 0 === $left, true, false ) . '>公開前チェックをする</button><span class="spinner" id="kakashiai-spinner"></span></p>';
 		echo '<p id="kakashiai-left">' . ( null === $left ? '' : '残り ' . (int) $left . '回' ) . '</p>';
 		echo '<div id="kakashiai-result" role="status" aria-live="polite"></div>';
-		echo '<p class="description">チェックすると、いま書いているタイトルと本文がかかしAIに送られ、外部のAIサービスが判定します。個人情報は入れないでください。</p>';
+		echo '<p class="description">チェックすると、いま書いているタイトルと本文がかかしAIに送られ、外部のAIサービスが判定します。画像の中の文字は対象外です。個人情報は入れないでください。</p>';
 		echo '</div>';
 
 		if ( 'publish' !== $post->post_status ) {
@@ -53,9 +54,15 @@ class Kakashiai_Editor {
 			echo '<p>前回までの巡回では、このページへの指摘はありません（まだ巡回していない場合もあります）。</p>';
 			return;
 		}
+		echo '<p class="description" id="kakashiai-published">直した指摘も、このページを次に巡回するまで一覧に残ります。</p>';
 		$suggest = ! is_wp_error( $status ) && ! empty( $status['plan']['suggestions'] );
 		foreach ( $hits as $v ) {
-			echo '<details class="kakashiai-item"><summary>' . wp_kses_post( Kakashiai_Violations::badge( $v['severity'] ) ) . ' ' . esc_html( $v['rule_name'] ) . '</summary>';
+			// 画像の中の文字は本文にないので、場所を探さない（data-severity のある指摘だけを探す）。
+			echo '<details class="kakashiai-item"';
+			if ( 'image' !== $v['source'] ) {
+				echo ' data-severity="' . esc_attr( $v['severity'] ) . '"';
+			}
+			echo '><summary>' . wp_kses_post( Kakashiai_Violations::badge( $v['severity'] ) ) . ' ' . esc_html( $v['rule_name'] ) . '</summary>';
 			Kakashiai_Violations::render_body( $v, $suggest );
 			echo '</details>';
 		}

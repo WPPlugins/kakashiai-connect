@@ -19,3 +19,6 @@
 .kakashiai-busy{padding:8px 10px;border-left:4px solid #2271b1;background:#f0f6fc}
 #kakashiai-spinner{float:none;margin:0 0 0 8px;vertical-align:middle}
 .column-kakashiai{width:90px}
+#kakashiai button[hidden]{display:none}
+.kakashiai-item .description:empty{display:none}
+.kakashiai-item .button{margin-bottom:8px}

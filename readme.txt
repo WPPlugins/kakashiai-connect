@@ -4,7 +4,7 @@ Tags: medical, clinic, advertising, compliance, japanese
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,7 @@ KakashiAI is a web service that checks the websites of clinics and dental office
 * See the findings from the latest KakashiAI check, grouped by sentence, with links to the affected posts
 * See the findings for a post in the editor and in the post list
 * Check the title and text of a draft before you publish it (block editor and classic editor)
+* See the sentences in question highlighted in the editor, and jump to each one. Highlights are only drawn on screen and are never saved in your posts
 * Confirm site ownership without editing your theme
 
 The plugin never edits your posts. Results come from AI and are a first screening only, not legal advice. Please ask a qualified professional for the final decision.
@@ -32,6 +33,7 @@ The number of checks, and whether suggested rewrites are included, depend on you
 * かかしAIの巡回で見つかった指摘を一覧で見る
 * 編集画面と投稿一覧で、その記事への指摘を見る
 * 記事を公開する前に、タイトルと本文をチェックする
+* 指摘された文に色を付けて表示し、その場所へ移動する（色は画面に出すだけで、記事には保存されません）
 * テーマを編集せずに、サイトの所有者確認をする
 
 **利用には、かかしAIのアカウントが必要です。** プラグインだけでは動きません。記事を自動で書き換えることはありません。
@@ -76,11 +78,25 @@ Administrators can connect and disconnect the site. Administrators and editors c
 
 No. It only reads them.
 
+= The highlights do not appear. Why? =
+
+Highlights work in the block editor and in the Visual tab of the classic editor, in recent versions of Chrome, Edge, Safari and Firefox. They do not appear in the code editor, the Text tab or page builders. The list of findings is shown in every case.
+
 = How do I remove my data from WordPress? =
 
-Deleting the plugin removes the connection key and cached results from your site.
+Deleting the plugin removes the connection key and cached results from your site. The key itself stays valid until you disable it in the KakashiAI dashboard.
+
+== Screenshots ==
+
+1. Checking a draft in the block editor. The sentences in question are highlighted. / 編集画面での公開前チェック
+2. Findings from the latest KakashiAI check. / 指摘の一覧
 
 == Changelog ==
+
+= 0.3.0 =
+* Highlight the sentences in question in the block editor and the classic editor, and jump to each one.
+* Highlight findings from the latest KakashiAI check when you open a published post.
+* Explain that text inside images is not checked, and that a connection key stays valid after you disconnect.
 
 = 0.2.0 =
 * First version prepared for the WordPress.org plugin directory.

@@ -3,7 +3,7 @@
  * Plugin Name:       KakashiAI Connect
  * Plugin URI:        https://kakashiai.com/
  * Description:       医療広告ガイドラインの指摘を WordPress の管理画面で確認し、公開前の記事をチェックします。利用には、かかしAIのアカウントが必要です。
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            かかしAI
@@ -28,7 +28,7 @@ if ( defined( 'KAKASHIAI_VERSION' ) || in_array( 'kakashiai/kakashiai.php', (arr
 	return;
 }
 
-define( 'KAKASHIAI_VERSION', '0.2.0' );
+define( 'KAKASHIAI_VERSION', '0.3.0' );
 define( 'KAKASHIAI_FILE', __FILE__ );
 // 接続先は画面から変えられない。開発時だけ wp-config.php で上書きする。
 defined( 'KAKASHIAI_API_BASE' ) || define( 'KAKASHIAI_API_BASE', 'https://kakashiai.com' );
