@@ -1,0 +1,21 @@
+.kakashiai-badge{display:inline-block;min-width:2em;padding:1px 7px;border-radius:3px;font-size:12px;font-weight:600;line-height:1.6;text-align:center}
+.kakashiai-high{background:#fbeaea;color:#8a1f11}
+.kakashiai-medium{background:#fcf3dc;color:#6b4a00}
+.kakashiai-low{background:#eceef0;color:#3c434a}
+.kakashiai-card{max-width:860px;margin:12px 0;padding:14px 18px;background:#fff;border:1px solid #c3c4c7}
+.kakashiai-card h2{margin:0 0 8px;font-size:14px}
+.kakashiai-card ul{margin:4px 0 0 18px;list-style:disc}
+.kakashiai-card li{overflow-wrap:anywhere}
+.kakashiai-card ol{margin:4px 0 0 20px}
+.kakashiai-pager{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.kakashiai-pager .page-numbers{min-width:32px;padding:5px 9px;border:1px solid #c3c4c7;border-radius:3px;background:#fff;text-align:center;text-decoration:none;box-sizing:border-box}
+.kakashiai-pager .current{border-color:#2271b1;background:#2271b1;color:#fff}
+.kakashiai-pager .dots{border-color:transparent;background:none}
+.kakashiai-quote{margin:8px 0;padding:6px 10px;background:#f6f7f7;overflow-wrap:anywhere}
+.kakashiai-actions{display:flex;flex-wrap:wrap;gap:8px}
+.kakashiai-inline{display:inline-block}
+.kakashiai-item{margin:8px 0;padding:8px 0;border-top:1px solid #dcdcde}
+.kakashiai-item summary{cursor:pointer}
+.kakashiai-busy{padding:8px 10px;border-left:4px solid #2271b1;background:#f0f6fc}
+#kakashiai-spinner{float:none;margin:0 0 0 8px;vertical-align:middle}
+.column-kakashiai{width:90px}
